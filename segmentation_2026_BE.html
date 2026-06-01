@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Сегментація ТТ — янв–трав 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+:root{
+  --bg:#07090c;--s:#10141a;--s2:#161c24;
+  --b:#1a2030;--b2:#232d3f;
+  --t:#dde3ed;--m:#7a8a9e;--d:#3d4f65;
+  --g:#22c55e;--gd:#071a0f;--gl:#22c55e20;
+  --r:#f05a5a;--rd:#2a0a0a;--rl:#f05a5a20;
+  --y:#f5c518;--yd:#2a2000;--yl:#f5c51820;
+  --bl:#4e9cff;--bld:#071428;--bll:#4e9cff20;
+  --o:#f0a020;--od:#261800;--ol:#f0a02020;
+  --mono:'IBM Plex Mono',monospace;
+  --sans:'IBM Plex Sans',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--t);font-family:var(--sans);font-size:13px;line-height:1.6}
+.page{max-width:1100px;margin:0 auto;padding:36px 22px}
+
+/* HEADER */
+.hdr{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:20px;border-bottom:1px solid var(--b2);margin-bottom:28px}
+.htag{font-family:var(--mono);font-size:9px;color:var(--o);letter-spacing:3px;text-transform:uppercase;margin-bottom:6px}
+h1{font-size:20px;font-weight:600;letter-spacing:-.4px}
+.hsub{font-size:11px;color:var(--m);margin-top:3px}
+.hmeta{text-align:right;font-family:var(--mono);font-size:10px;color:var(--d);line-height:1.9}
+.hdate{font-size:16px;font-weight:700;color:var(--o)}
+
+/* SEG HEADER */
+.seg4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:28px}
+.sg{border-radius:6px;padding:14px 16px}
+.sg.s1{background:var(--gd);border:1px solid #22c55e40}
+.sg.s2{background:var(--bld);border:1px solid #4e9cff40}
+.sg.s3{background:var(--yd);border:1px solid #f5c51840}
+.sg.s4{background:var(--rd);border:1px solid #f05a5a40}
+.sglb{font-family:var(--mono);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px}
+.sg.s1 .sglb{color:var(--g)}.sg.s2 .sglb{color:var(--bl)}.sg.s3 .sglb{color:var(--y)}.sg.s4 .sglb{color:var(--r)}
+.sgn{font-family:var(--mono);font-size:24px;font-weight:700;line-height:1;margin-bottom:2px}
+.sg.s1 .sgn{color:var(--g)}.sg.s2 .sgn{color:var(--bl)}.sg.s3 .sgn{color:var(--y)}.sg.s4 .sgn{color:var(--r)}
+.sgsum{font-family:var(--mono);font-size:12px;font-weight:600;margin-top:6px}
+.sg.s1 .sgsum{color:var(--g)}.sg.s2 .sgsum{color:var(--bl)}.sg.s3 .sgsum{color:var(--y)}.sg.s4 .sgsum{color:var(--r)}
+.sgsub{font-size:10px;color:var(--m);margin-top:2px}
+.sglist{font-size:10px;color:var(--d);margin-top:8px;line-height:1.9}
+
+/* SECTION */
+.sec{margin-bottom:30px}
+.sec-hdr{display:flex;align-items:baseline;gap:10px;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--b)}
+.sec-num{font-family:var(--mono);font-size:9px;color:var(--o);letter-spacing:2px;text-transform:uppercase;min-width:28px}
+.sec-title{font-size:14px;font-weight:600}
+.sec-sub{font-size:10px;color:var(--d);font-family:var(--mono)}
+
+/* TABLES */
+.t{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:11px}
+.t th{padding:6px 9px;text-align:right;font-size:9px;color:var(--m);letter-spacing:.8px;text-transform:uppercase;border-bottom:1px solid var(--b2);font-weight:500;white-space:nowrap}
+.t th:first-child,.t th:nth-child(2){text-align:left}
+.t td{padding:6px 9px;text-align:right;border-bottom:1px solid var(--b);white-space:nowrap}
+.t td:first-child{text-align:left;font-weight:700}
+.t td:nth-child(2){text-align:left;color:var(--m);font-size:10px}
+.t tr:hover td{background:#ffffff04}
+.t .tot td{border-top:1px solid var(--b2);font-weight:700;background:#ffffff04}
+
+/* Month cells */
+.mc{display:inline-block;width:62px;text-align:right;font-family:var(--mono);font-size:10px}
+.mc.pos{color:var(--g)}.mc.neg{color:var(--r)}.mc.zero{color:var(--d)}
+
+.pos{color:var(--g)}.neg{color:var(--r)}.warn{color:var(--y)}.mut{color:var(--m)}.ora{color:var(--o)}.bl{color:var(--bl)}
+
+/* BADGE */
+.b{display:inline-flex;align-items:center;padding:1px 6px;border-radius:3px;font-size:9px;font-family:var(--mono);font-weight:600;white-space:nowrap}
+.bg{color:var(--g);background:var(--gl);border:1px solid #22c55e33}
+.br{color:var(--r);background:var(--rl);border:1px solid #f05a5a33}
+.by{color:var(--y);background:var(--yl);border:1px solid #f5c51833}
+.bb{color:var(--bl);background:var(--bll);border:1px solid #4e9cff33}
+.bo{color:var(--o);background:var(--ol);border:1px solid #f0a02033}
+
+/* BREAKEVEN CARD */
+.be-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.be-card{background:var(--s);border-radius:6px;padding:16px;border-left:3px solid}
+.be-card.crit{border-color:var(--r);background:var(--rd)}
+.be-card.warn{border-color:var(--y);background:var(--yd)}
+.be-card.ok{border-color:var(--g);background:var(--gd)}
+.be-name{font-family:var(--mono);font-size:12px;font-weight:700;margin-bottom:10px}
+.be-card.crit .be-name{color:var(--r)}.be-card.warn .be-name{color:var(--y)}.be-card.ok .be-name{color:var(--g)}
+.be-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px;font-size:11px}
+.be-label{color:var(--m);font-size:10px}
+.be-val{font-family:var(--mono);font-weight:600}
+.be-bar{margin-top:10px}
+.be-track{height:6px;background:var(--b2);border-radius:3px;position:relative;overflow:hidden}
+.be-fill{height:100%;border-radius:3px;position:absolute;left:0;transition:width .3s}
+.be-ticks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;color:var(--d);margin-top:3px}
+.be-note{font-size:10px;color:var(--m);margin-top:8px;line-height:1.5;padding-top:8px;border-top:1px solid var(--b)}
+
+.dv{height:1px;background:var(--b);margin:20px 0}
+.foot{margin-top:28px;padding-top:12px;border-top:1px solid var(--b);font-family:var(--mono);font-size:10px;color:var(--d);display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- HEADER -->
+<div class="hdr">
+  <div>
+    <div class="htag">CEO–CFO // Аналіз територій</div>
+    <h1>Сегментація ТТ — Янв–Трав 2026 (накопичено)</h1>
+    <div class="hsub">+ Аналіз точки беззбитковості + Потрібна виручка при маржі 38%</div>
+  </div>
+  <div class="hmeta">
+    <div class="hdate">ЯНВ–ТРАВ 2026</div>
+    <div>30 торгових точок</div>
+    <div>Джерело: ЧП_статистика + Аналіз_регіонів_05</div>
+  </div>
+</div>
+
+<!-- SEGMENTATION SUMMARY -->
+<div class="sec">
+  <div class="sec-hdr"><span class="sec-num">SEG</span><span class="sec-title">Сегментація за накопиченим ЧП (янв–трав 2026)</span></div>
+  <div class="seg4">
+    <div class="sg s1">
+      <div class="sglb">Прибуткові</div>
+      <div class="sgn">14</div>
+      <div class="sgsub">ТТ з ЧП &gt; 0 за 5 міс.</div>
+      <div class="sgsum">+3 771 427 грн</div>
+      <div class="sgsub">сумарний ЧП</div>
+      <div class="sglist">
+        БАЛ ОКТ +1 114K<br>ШОС КИЇ +839K<br>ТРО ГОР +726K<br>КРА ПОЛ +676K<br>ВАЛ ЧЕР +531K<br>КРА АВТ +521K<br>ЛОЗ РЫН +427K<br>КРК УТК +389K<br>БОГ РЫН +370K<br>ЗОЛ ДОМ +325K<br>КРК МИР +313K<br>ТРО ВОЗ +275K<br>ВАЛ ЦЕН +270K<br>ЛЮБ 100 +224K
+      </div>
+    </div>
+    <div class="sg s2">
+      <div class="sglb">Нестабільні</div>
+      <div class="sgn">8</div>
+      <div class="sgsub">ЧП &gt; 0, але є місяці збитку</div>
+      <div class="sgsum">+878 369 грн</div>
+      <div class="sgsub">сумарний ЧП</div>
+      <div class="sglist">
+        ХАР БЛЮ +186K (1 міс. збитку)<br>БОГ КИО +170K (1 міс.)<br>ХАР ТРУ +156K (0 міс.)<br>ПЕР КИЕ +112K (1 міс.)<br>ПЕР ВОД +107K (0 міс.)<br>БОГ ЛЕО +81K (0 міс.)<br>ВАЛ ХАР +67K (1 міс.)<br>КРЕ РЕС +49K (1 міс.)
+      </div>
+    </div>
+    <div class="sg s3">
+      <div class="sglb">Близько нуля / ризик</div>
+      <div class="sgn">4</div>
+      <div class="sgsub">ЧП &gt; 0, але хиткий</div>
+      <div class="sgsum">+60 389 грн</div>
+      <div class="sgsub">сумарний ЧП за 5 міс.</div>
+      <div class="sglist">
+        КРЕ СВО +1 535 (2 міс. зб.)<br>АХТ МАГ +7 092 (2 міс. зб.)<br>ХАР НО2 +27 325 (2 міс. зб.)<br>КРЕ ГЕР +24 437 (2 міс. зб.)
+      </div>
+    </div>
+    <div class="sg s4">
+      <div class="sglb">Хронічно збиткові</div>
+      <div class="sgn">4</div>
+      <div class="sgsub">ЧП &lt; 0 за 5 міс.</div>
+      <div class="sgsum">−113 651 грн</div>
+      <div class="sgsub">сумарний збиток</div>
+      <div class="sglist">
+        ПЕР КОМ −50K (5/5 міс. збитку)<br>СУМ СОБ −43K (4/5 міс.)<br>ШОС СВО −12K (3/5 міс.)<br>ХАР РЫН −8K (3/5 міс.)
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CUMULATIVE TABLE -->
+<div class="sec">
+  <div class="sec-hdr"><span class="sec-num">ЧП</span><span class="sec-title">Динаміка ЧП по місяцях янв–трав 2026</span></div>
+  <table class="t">
+    <thead>
+      <tr>
+        <th>ТТ</th><th>Статус</th>
+        <th>Янв</th><th>Лют</th><th>Бер</th><th>Квіт</th><th>Трав</th>
+        <th>РАЗОМ</th><th>Зб. міс.</th><th>Тренд</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- PROFITABLE -->
+      <tr><td colspan="10" style="background:var(--gd);color:var(--g);font-family:var(--mono);font-size:9px;letter-spacing:1px;text-transform:uppercase;padding:4px 9px;border:none">▸ Прибуткові (ЧП &gt; 0 стабільно)</td></tr>
+      <tr><td>БАЛ ОКТ</td><td><span class="b bg">ЛІДЕР</span></td><td class="pos">187 369</td><td class="pos">201 631</td><td class="pos">199 298</td><td class="pos">207 669</td><td class="pos">318 194</td><td class="pos">1 114 161</td><td class="pos">0</td><td class="pos">↑↑ +131K</td></tr>
+      <tr><td>ШОС КИЇ</td><td><span class="b bg">СИЛЬНА</span></td><td class="pos">165 422</td><td class="pos">134 683</td><td class="pos">159 164</td><td class="pos">211 189</td><td class="pos">168 793</td><td class="pos">839 251</td><td class="pos">0</td><td class="warn">→ +3K</td></tr>
+      <tr><td>ТРО ГОР</td><td><span class="b bg">СИЛЬНА</span></td><td class="pos">145 049</td><td class="pos">150 464</td><td class="pos">140 923</td><td class="pos">126 649</td><td class="pos">163 409</td><td class="pos">726 494</td><td class="pos">0</td><td class="pos">↑ +18K</td></tr>
+      <tr><td>КРА ПОЛ</td><td><span class="b bg">СИЛЬНА</span></td><td class="pos">137 090</td><td class="pos">115 389</td><td class="pos">137 961</td><td class="pos">118 922</td><td class="pos">166 816</td><td class="pos">676 178</td><td class="pos">0</td><td class="pos">↑ +30K</td></tr>
+      <tr><td>ВАЛ ЧЕР</td><td><span class="b bg">СТАБІЛЬНА</span></td><td class="pos">99 175</td><td class="pos">98 042</td><td class="pos">104 498</td><td class="pos">114 387</td><td class="pos">115 216</td><td class="pos">531 318</td><td class="pos">0</td><td class="pos">↑ +16K</td></tr>
+      <tr><td>КРА АВТ</td><td><span class="b bg">СТАБІЛЬНА</span></td><td class="pos">88 145</td><td class="pos">78 422</td><td class="pos">107 011</td><td class="pos">106 337</td><td class="pos">141 207</td><td class="pos">521 122</td><td class="pos">0</td><td class="pos">↑ +53K</td></tr>
+      <tr><td>ЛОЗ РЫН</td><td><span class="b bg">СТАБІЛЬНА</span></td><td class="pos">90 895</td><td class="pos">68 647</td><td class="pos">80 029</td><td class="pos">108 123</td><td class="pos">79 692</td><td class="pos">427 386</td><td class="pos">0</td><td class="neg">↓ −11K</td></tr>
+      <tr><td>КРК УТК</td><td><span class="b bg">СТАБІЛЬНА</span></td><td class="pos">73 889</td><td class="pos">102 752</td><td class="pos">48 098</td><td class="pos">96 420</td><td class="pos">68 208</td><td class="pos">389 367</td><td class="pos">0</td><td class="neg">↓ −6K</td></tr>
+      <tr><td>БОГ РЫН</td><td><span class="b bb">СПАД</span></td><td class="pos">88 077</td><td class="pos">97 502</td><td class="pos">96 422</td><td class="pos">72 566</td><td class="warn">15 732</td><td class="pos">370 299</td><td class="pos">0</td><td class="neg">↓↓ −72K</td></tr>
+      <tr><td>ЗОЛ ДОМ</td><td><span class="b bb">СПАД</span></td><td class="pos">91 578</td><td class="pos">76 365</td><td class="pos">82 416</td><td class="pos">63 678</td><td class="warn">11 297</td><td class="pos">325 334</td><td class="pos">0</td><td class="neg">↓↓ −80K</td></tr>
+      <tr><td>КРК МИР</td><td><span class="b bg">СТАБІЛЬНА</span></td><td class="pos">51 532</td><td class="pos">77 290</td><td class="pos">63 808</td><td class="pos">81 639</td><td class="pos">38 803</td><td class="pos">313 072</td><td class="pos">0</td><td class="neg">↓ −13K</td></tr>
+      <tr><td>ТРО ВОЗ</td><td><span class="b bg">СТАБІЛЬНА</span></td><td class="pos">59 535</td><td class="pos">37 259</td><td class="pos">55 920</td><td class="pos">60 924</td><td class="pos">61 842</td><td class="pos">275 480</td><td class="pos">0</td><td class="pos">↑ +2K</td></tr>
+      <tr><td>ВАЛ ЦЕН</td><td><span class="b bg">СТАБІЛЬНА</span></td><td class="pos">53 820</td><td class="pos">29 247</td><td class="pos">55 403</td><td class="pos">57 071</td><td class="pos">74 825</td><td class="pos">270 366</td><td class="pos">0</td><td class="pos">↑ +21K</td></tr>
+      <tr><td>ЛЮБ 100</td><td><span class="b bg">СТАБІЛЬНА</span></td><td class="pos">40 764</td><td class="pos">60 093</td><td class="pos">47 627</td><td class="pos">44 047</td><td class="pos">31 047</td><td class="pos">223 578</td><td class="pos">0</td><td class="neg">↓ −10K</td></tr>
+
+      <!-- UNSTABLE -->
+      <tr><td colspan="10" style="background:var(--bld);color:var(--bl);font-family:var(--mono);font-size:9px;letter-spacing:1px;text-transform:uppercase;padding:4px 9px;border:none">▸ Нестабільні (є місяці збитку)</td></tr>
+      <tr><td>ХАР БЛЮ</td><td><span class="b bb">НЕСТАБ.</span></td><td class="pos">42 171</td><td class="pos">49 994</td><td class="pos">42 844</td><td class="pos">33 508</td><td class="pos">17 602</td><td class="warn">186 119</td><td class="warn">0</td><td class="neg">↓↓ −25K</td></tr>
+      <tr><td>БОГ КИО</td><td><span class="b bb">НЕСТАБ.</span></td><td class="pos">47 601</td><td class="pos">37 209</td><td class="pos">41 615</td><td class="pos">44 493</td><td class="neg">−595</td><td class="warn">170 323</td><td class="warn">1</td><td class="neg">↓ −48K</td></tr>
+      <tr><td>ХАР ТРУ</td><td><span class="b bb">ЗРОСТАЄ</span></td><td class="pos">16 676</td><td class="pos">13 061</td><td class="pos">34 049</td><td class="pos">48 275</td><td class="pos">43 621</td><td class="warn">155 682</td><td class="pos">0</td><td class="pos">↑ +27K</td></tr>
+      <tr><td>ПЕР КИЕ</td><td><span class="b bb">НЕСТАБ.</span></td><td class="pos">54 320</td><td class="pos">32 685</td><td class="neg">−3 549</td><td class="pos">27 606</td><td class="warn">579</td><td class="warn">111 641</td><td class="warn">1</td><td class="neg">↓↓ −54K</td></tr>
+      <tr><td>ПЕР ВОД</td><td><span class="b bb">НЕСТАБ.</span></td><td class="pos">18 136</td><td class="pos">11 820</td><td class="pos">57 101</td><td class="pos">10 089</td><td class="pos">9 595</td><td class="warn">106 741</td><td class="pos">0</td><td class="neg">↓ −9K</td></tr>
+      <tr><td>БОГ ЛЕО</td><td><span class="b bb">НЕСТАБ.</span></td><td class="pos">13 791</td><td class="pos">9 961</td><td class="pos">32 972</td><td class="pos">16 053</td><td class="pos">8 397</td><td class="warn">81 174</td><td class="pos">0</td><td class="neg">↓ −5K</td></tr>
+      <tr><td>ВАЛ ХАР</td><td><span class="b bb">НЕСТАБ.</span></td><td class="pos">10 127</td><td class="neg">−346</td><td class="pos">19 043</td><td class="pos">9 916</td><td class="pos">27 949</td><td class="warn">66 689</td><td class="warn">1</td><td class="pos">↑ +18K</td></tr>
+      <tr><td>КРЕ РЕС</td><td><span class="b bb">НЕСТАБ.</span></td><td class="pos">25 174</td><td class="pos">17 116</td><td class="pos">1 654</td><td class="pos">14 730</td><td class="neg">−9 312</td><td class="warn">49 362</td><td class="warn">1</td><td class="neg">↓↓ −34K</td></tr>
+
+      <!-- AT RISK -->
+      <tr><td colspan="10" style="background:var(--yd);color:var(--y);font-family:var(--mono);font-size:9px;letter-spacing:1px;text-transform:uppercase;padding:4px 9px;border:none">▸ Близько нуля — ризик переходу у збиток</td></tr>
+      <tr><td>КРЕ ГЕР</td><td><span class="b by">РИЗИК</span></td><td class="pos">26 403</td><td class="neg">−16 015</td><td class="pos">19 029</td><td class="pos">24 213</td><td class="neg">−29 193</td><td class="warn">24 437</td><td class="warn">2</td><td class="neg">↓↓ −56K</td></tr>
+      <tr><td>АХТ МАГ</td><td><span class="b by">РИЗИК</span></td><td class="warn">7 164</td><td class="neg">−8 919</td><td class="neg">−174</td><td class="pos">1 941</td><td class="pos">7 080</td><td class="warn">7 092</td><td class="warn">2</td><td class="mut">→ 0K</td></tr>
+      <tr><td>ХАР НО2</td><td><span class="b by">РИЗИК</span></td><td class="pos">16 810</td><td class="neg">−5 671</td><td class="pos">6 035</td><td class="neg">−469</td><td class="pos">10 620</td><td class="warn">27 325</td><td class="warn">2</td><td class="neg">↓ −6K</td></tr>
+      <tr><td>КРЕ СВО</td><td><span class="b by">РИЗИК</span></td><td class="pos">11 224</td><td class="pos">9 245</td><td class="neg">−3 877</td><td class="pos">29 602</td><td class="neg">−44 659</td><td class="warn">1 535</td><td class="warn">2</td><td class="neg">↓↓ −56K</td></tr>
+
+      <!-- CHRONIC LOSERS -->
+      <tr><td colspan="10" style="background:var(--rd);color:var(--r);font-family:var(--mono);font-size:9px;letter-spacing:1px;text-transform:uppercase;padding:4px 9px;border:none">▸ Хронічно збиткові — вимагають CEO-рішення</td></tr>
+      <tr style="background:#2a0a0a"><td>ХАР РЫН</td><td><span class="b br">ЗБИТКОВА</span></td><td class="neg">−10 212</td><td class="neg">−10 790</td><td class="neg">−10 267</td><td class="pos">9 806</td><td class="pos">13 765</td><td class="neg">−7 698</td><td class="neg">3</td><td class="pos">↑ +24K</td></tr>
+      <tr style="background:#2a0a0a"><td>ШОС СВО</td><td><span class="b br">ЗБИТКОВА</span></td><td class="pos">8 845</td><td class="neg">−17 043</td><td class="pos">10 755</td><td class="neg">−7 418</td><td class="neg">−7 538</td><td class="neg">−12 399</td><td class="neg">3</td><td class="neg">↓ −16K</td></tr>
+      <tr style="background:#2a0a0a"><td>СУМ СОБ</td><td><span class="b br">ЗБИТКОВА</span></td><td class="neg">−2 022</td><td class="neg">−21 090</td><td class="neg">−26 087</td><td class="pos">13 831</td><td class="neg">−7 897</td><td class="neg">−43 265</td><td class="neg">4</td><td class="pos">↑ −6K</td></tr>
+      <tr style="background:#2a0a0a"><td>ПЕР КОМ</td><td><span class="b br">КРИТИЧНА</span></td><td class="neg">−285</td><td class="neg">−464</td><td class="neg">−3 581</td><td class="neg">−20 367</td><td class="neg">−25 592</td><td class="neg">−50 289</td><td class="neg">5</td><td class="neg">↓↓ −25K</td></tr>
+
+      <tr class="tot">
+        <td>МЕРЕЖА (30 ТТ)</td><td></td>
+        <td class="pos">1 658 263</td><td class="pos">1 428 539</td><td class="pos">1 596 140</td><td class="pos">1 725 430</td><td class="pos">1 469 503</td>
+        <td class="pos">7 877 875</td><td></td><td></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="dv"></div>
+
+<!-- BREAKEVEN ANALYSIS -->
+<div class="sec">
+  <div class="sec-hdr"><span class="sec-num">BE</span><span class="sec-title">ВП vs Постійні витрати — наскільки критична точка беззбитковості</span><span class="sec-sub">дані травня 2026</span></div>
+
+  <table class="t">
+    <thead>
+      <tr>
+        <th>ТТ</th><th>Сегмент</th>
+        <th>Виручка</th><th>ВП</th><th>ВП%</th>
+        <th>Пост.витрати</th><th>Пост./ВП%</th>
+        <th>BE (факт.маржа)</th><th>Покриття ВП</th><th>Оцінка</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- CRITICAL: fixed > VP -->
+      <tr style="background:#2a0a0a"><td>ПЕР КОМ</td><td class="neg">Хронічн.збит.</td><td>152 981</td><td>55 987</td><td class="warn">36.6%</td><td class="neg">59 806</td><td class="neg">107%</td><td class="neg">163 416</td><td class="neg">ВП &lt; Пост.</td><td><span class="b br">КРИТИЧНО</span></td></tr>
+      <tr style="background:#2a0a0a"><td>КРЕ РЕС</td><td class="warn">Нестабільна</td><td>81 498</td><td>49 557</td><td class="pos">60.8%</td><td class="neg">49 661</td><td class="neg">100%</td><td class="neg">81 669</td><td class="neg">ВП ≈ Пост.</td><td><span class="b br">КРИТИЧНО</span></td></tr>
+      <tr style="background:#2d1500"><td>КРЕ СВО</td><td class="warn">Ризик</td><td>103 385</td><td>61 112</td><td class="pos">59.1%</td><td class="neg">60 105</td><td class="neg">98%</td><td class="neg">101 681</td><td class="neg">ВП ≈ Пост.</td><td><span class="b br">КРИТИЧНО</span></td></tr>
+      <tr style="background:#2d1500"><td>СУМ СОБ</td><td class="neg">Хронічн.збит.</td><td>186 358</td><td>90 815</td><td class="warn">48.7%</td><td class="neg">84 729</td><td class="neg">93%</td><td class="neg">173 869</td><td class="neg">ВП майже = Пост.</td><td><span class="b br">КРИТИЧНО</span></td></tr>
+      <tr style="background:#2d1500"><td>ШОС СВО</td><td class="neg">Хронічн.збит.</td><td>125 905</td><td>71 656</td><td class="pos">56.9%</td><td class="neg">66 703</td><td class="neg">93%</td><td class="neg">117 202</td><td class="neg">ВП майже = Пост.</td><td><span class="b br">КРИТИЧНО</span></td></tr>
+      <tr><td>КРЕ ГЕР</td><td class="warn">Ризик</td><td>216 149</td><td>128 098</td><td class="pos">59.3%</td><td class="neg">103 084</td><td class="neg">80%</td><td>173 941</td><td class="warn">20% маржа безпеки</td><td><span class="b by">НЕБЕЗПЕЧНО</span></td></tr>
+      <tr><td>ПЕР КИЕ</td><td class="warn">Нестабільна</td><td>141 503</td><td>73 533</td><td class="pos">52.0%</td><td class="neg">56 637</td><td class="warn">77%</td><td>108 989</td><td class="warn">23% маржа безпеки</td><td><span class="b by">НЕБЕЗПЕЧНО</span></td></tr>
+      <tr><td>ПЕР ВОД</td><td class="warn">Нестабільна</td><td>169 792</td><td>89 090</td><td class="pos">52.5%</td><td class="warn">55 084</td><td class="warn">62%</td><td>104 982</td><td class="warn">38% маржа безпеки</td><td><span class="b by">НЕБЕЗПЕЧНО</span></td></tr>
+      <tr><td>ХАР БЛЮ</td><td class="warn">Нестабільна</td><td>288 271</td><td>140 344</td><td class="pos">48.7%</td><td class="warn">58 918</td><td class="warn">42%</td><td>120 914</td><td class="pos">58% маржа безп.</td><td><span class="b bb">НОРМА</span></td></tr>
+      <tr><td>ХАР ТРУ</td><td class="bl">Зростає</td><td>354 075</td><td>163 397</td><td class="pos">46.1%</td><td class="warn">76 357</td><td class="warn">47%</td><td>165 463</td><td class="pos">53% маржа безп.</td><td><span class="b bb">НОРМА</span></td></tr>
+      <tr><td>ШОС КИЇ</td><td class="bg">Сильна</td><td>998 302</td><td>385 428</td><td class="pos">38.6%</td><td class="g">90 839</td><td class="pos">24%</td><td>235 283</td><td class="pos">76% маржа безп.</td><td><span class="b bg">ДОБРЕ</span></td></tr>
+      <tr><td>БАЛ ОКТ</td><td class="bg">Лідер</td><td>1 370 881</td><td>451 801</td><td class="warn">33.0%</td><td class="g">48 524</td><td class="pos">11%</td><td>147 234</td><td class="pos">89% маржа безп.</td><td><span class="b bg">ВІДМІННО</span></td></tr>
+    </tbody>
+  </table>
+
+  <div style="margin-top:12px;background:var(--s);border:1px solid var(--b);border-radius:5px;padding:12px 14px;font-size:11px;color:var(--m);line-height:1.7">
+    <strong style="color:var(--o)">Пост./ВП%</strong> — частка постійних витрат у валовому прибутку. При &gt;90% точка є збитковою при найменшому відхиленні. <strong style="color:var(--o)">Маржа безпеки</strong> — наскільки може впасти ВП до виходу у збиток.
+  </div>
+</div>
+
+<div class="dv"></div>
+
+<!-- BREAKEVEN AT 38% - CRITICAL LOSERS -->
+<div class="sec">
+  <div class="sec-hdr"><span class="sec-num">38%</span><span class="sec-title">Яку виручку потрібно при рентабельності 38%, щоб покрити витрати?</span><span class="sec-sub">тільки хронічно збиткові + ризикові ТТ</span></div>
+
+  <div style="margin-bottom:16px;background:var(--s);border:1px solid var(--b);border-radius:5px;padding:12px 14px;font-size:11px;color:var(--m);line-height:1.7">
+    <strong style="color:var(--t)">Формула:</strong> Виручка_BE = (Постійні витрати + Змінні витрати) ÷ 0.38 &nbsp;|&nbsp;
+    <strong style="color:var(--t)">Логіка:</strong> якщо з кожної гривні виручки 38% іде у ВП, скільки потрібно виручки щоб ВП покрив всі витрати точки.
+  </div>
+
+  <div class="be-grid">
+
+    <!-- PER KOM -->
+    <div class="be-card crit">
+      <div class="be-name">ПЕР КОМ — 5/5 місяців збитку ↘</div>
+      <div class="be-row"><span class="be-label">Факт виручка (трав.)</span><span class="be-val neg">152 981</span></div>
+      <div class="be-row"><span class="be-label">Постійні витрати</span><span class="be-val neg">59 806</span></div>
+      <div class="be-row"><span class="be-label">Змінні витрати</span><span class="be-val">21 773</span></div>
+      <div class="be-row"><span class="be-label">ВП% факт</span><span class="be-val warn">36.6%</span></div>
+      <div class="be-row" style="margin-top:8px;padding-top:8px;border-top:1px solid #ffffff15"><span class="be-label">BE при 38% маржі</span><span class="be-val ora" style="font-size:14px">214 682</span></div>
+      <div class="be-row"><span class="be-label">Потрібно додати виручки</span><span class="be-val neg">+61 701 (+40%)</span></div>
+      <div class="be-bar">
+        <div style="font-size:9px;color:var(--m);margin-bottom:3px">Поточна виручка відносно BE (38%)</div>
+        <div class="be-track">
+          <div class="be-fill" style="width:71%;background:var(--r)"></div>
+        </div>
+        <div class="be-ticks"><span>0</span><span style="color:var(--r)">152K (факт)</span><span style="color:var(--o)">215K (BE)</span></div>
+      </div>
+      <div class="be-note">⚠ Єдина ТТ зі збитком у всіх 5 місяцях. Тренд погіршується: −285 → −25 592. При поточному рівні витрат потрібен ріст виручки +40%. Питання: чи є потенціал ринку?</div>
+    </div>
+
+    <!-- SUM SOB -->
+    <div class="be-card crit">
+      <div class="be-name">СУМ СОБ — 4/5 місяців збитку ↘</div>
+      <div class="be-row"><span class="be-label">Факт виручка (трав.)</span><span class="be-val neg">186 358</span></div>
+      <div class="be-row"><span class="be-label">Постійні витрати</span><span class="be-val neg">84 729</span></div>
+      <div class="be-row"><span class="be-label">Змінні витрати</span><span class="be-val">13 983</span></div>
+      <div class="be-row"><span class="be-label">ВП% факт</span><span class="be-val pos">48.7%</span></div>
+      <div class="be-row" style="margin-top:8px;padding-top:8px;border-top:1px solid #ffffff15"><span class="be-label">BE при 38% маржі</span><span class="be-val ora" style="font-size:14px">259 768</span></div>
+      <div class="be-row"><span class="be-label">Потрібно додати виручки</span><span class="be-val neg">+73 410 (+39%)</span></div>
+      <div class="be-bar">
+        <div style="font-size:9px;color:var(--m);margin-bottom:3px">Поточна виручка відносно BE (38%)</div>
+        <div class="be-track"><div class="be-fill" style="width:72%;background:var(--r)"></div></div>
+        <div class="be-ticks"><span>0</span><span style="color:var(--r)">186K</span><span style="color:var(--o)">260K (BE)</span></div>
+      </div>
+      <div class="be-note">ВП маржа 48.7% — найвища серед збиткових. Проблема не в якості продажів, а у <strong style="color:var(--y)">критично високих постійних витратах (84.7K = 93% від ВП)</strong>. Головне питання: чому пост.витрати такі високі?</div>
+    </div>
+
+    <!-- SHOS SVO -->
+    <div class="be-card crit">
+      <div class="be-name">ШОС СВО — 3/5 місяців збитку ↘</div>
+      <div class="be-row"><span class="be-label">Факт виручка (трав.)</span><span class="be-val neg">125 905</span></div>
+      <div class="be-row"><span class="be-label">Постійні витрати</span><span class="be-val neg">66 703</span></div>
+      <div class="be-row"><span class="be-label">Змінні витрати</span><span class="be-val">12 490</span></div>
+      <div class="be-row"><span class="be-label">ВП% факт</span><span class="be-val pos">56.9%</span></div>
+      <div class="be-row" style="margin-top:8px;padding-top:8px;border-top:1px solid #ffffff15"><span class="be-label">BE при 38% маржі</span><span class="be-val ora" style="font-size:14px">208 403</span></div>
+      <div class="be-row"><span class="be-label">Потрібно додати виручки</span><span class="be-val neg">+82 498 (+65%)</span></div>
+      <div class="be-bar">
+        <div style="font-size:9px;color:var(--m);margin-bottom:3px">Поточна виручка відносно BE (38%)</div>
+        <div class="be-track"><div class="be-fill" style="width:60%;background:var(--r)"></div></div>
+        <div class="be-ticks"><span>0</span><span style="color:var(--r)">126K</span><span style="color:var(--o)">208K (BE)</span></div>
+      </div>
+      <div class="be-note">ВП маржа 56.9% — але виручка лише 126K. <strong style="color:var(--y)">Потрібен ріст виручки +65% до 208K</strong>. Питання: чи реально для цього ринку? Якщо ні — розгляд закриття.</div>
+    </div>
+
+    <!-- KHAR RYN -->
+    <div class="be-card warn">
+      <div class="be-name">ХАР РЫН — 3/5 місяців збитку ↗</div>
+      <div class="be-row"><span class="be-label">Факт виручка (трав.)</span><span class="be-val warn">256 360</span></div>
+      <div class="be-row"><span class="be-label">Постійні витрати</span><span class="be-val">53 064</span></div>
+      <div class="be-row"><span class="be-label">Змінні витрати</span><span class="be-val">23 209</span></div>
+      <div class="be-row"><span class="be-label">ВП% факт</span><span class="be-val warn">35.1%</span></div>
+      <div class="be-row" style="margin-top:8px;padding-top:8px;border-top:1px solid #ffffff15"><span class="be-label">BE при 38% маржі</span><span class="be-val ora" style="font-size:14px">200 718</span></div>
+      <div class="be-row"><span class="be-label">Факт виручка вже &gt; BE!</span><span class="be-val pos">+55 642 вище BE</span></div>
+      <div class="be-bar">
+        <div style="font-size:9px;color:var(--m);margin-bottom:3px">Поточна виручка відносно BE (38%)</div>
+        <div class="be-track"><div class="be-fill" style="width:100%;background:var(--g)"></div></div>
+        <div class="be-ticks"><span>0</span><span style="color:var(--o)">201K (BE)</span><span style="color:var(--g)">256K (факт)</span></div>
+      </div>
+      <div class="be-note"><strong style="color:var(--g)">Добра новина:</strong> виручка вже перевищує BE при 38%. <strong style="color:var(--y)">Проблема — фактична маржа 35.1% замість 38%</strong>. Потрібно не ріст виручки, а підвищення маржі на +2.9 п.п. (ціноутворення / ассортимент).</div>
+    </div>
+
+    <!-- KRE GER -->
+    <div class="be-card warn">
+      <div class="be-name">КРЕ ГЕР — 2/5 місяців збитку ↘ (погіршується)</div>
+      <div class="be-row"><span class="be-label">Факт виручка (трав.)</span><span class="be-val warn">216 149</span></div>
+      <div class="be-row"><span class="be-label">Постійні витрати</span><span class="be-val neg">103 084</span></div>
+      <div class="be-row"><span class="be-label">Змінні витрати</span><span class="be-val">54 207</span></div>
+      <div class="be-row"><span class="be-label">ВП% факт</span><span class="be-val pos">59.3%</span></div>
+      <div class="be-row" style="margin-top:8px;padding-top:8px;border-top:1px solid #ffffff15"><span class="be-label">BE при 38% маржі</span><span class="be-val ora" style="font-size:14px">413 924</span></div>
+      <div class="be-row"><span class="be-label">Потрібно додати виручки</span><span class="be-val neg">+197 775 (+92%)</span></div>
+      <div class="be-bar">
+        <div style="font-size:9px;color:var(--m);margin-bottom:3px">Поточна виручка відносно BE (38%)</div>
+        <div class="be-track"><div class="be-fill" style="width:52%;background:var(--r)"></div></div>
+        <div class="be-ticks"><span>0</span><span style="color:var(--r)">216K</span><span style="color:var(--o)">414K (BE)</span></div>
+      </div>
+      <div class="be-note"><strong style="color:var(--r)">Найкритичніша ситуація:</strong> потрібно майже <strong style="color:var(--y)">подвоїти виручку (+92%)</strong> — нереалістично. Причина: <strong>постійні витрати 103K грн</strong> при виручці 216K. Пост.витрати = 47% виручки. Необхідний <strong style="color:var(--o)">аудит та скорочення Пост.витрат мінімум на 40–50K</strong>.</div>
+    </div>
+
+    <!-- KRE SVO -->
+    <div class="be-card warn">
+      <div class="be-name">КРЕ СВО — 2/5 місяців збитку ↘ (критичний трав.)</div>
+      <div class="be-row"><span class="be-label">Факт виручка (трав.)</span><span class="be-val warn">103 385</span></div>
+      <div class="be-row"><span class="be-label">Постійні витрати</span><span class="be-val neg">60 105</span></div>
+      <div class="be-row"><span class="be-label">Змінні витрати</span><span class="be-val">45 666</span></div>
+      <div class="be-row"><span class="be-label">ВП% факт</span><span class="be-val pos">59.1%</span></div>
+      <div class="be-row" style="margin-top:8px;padding-top:8px;border-top:1px solid #ffffff15"><span class="be-label">BE при 38% маржі</span><span class="be-val ora" style="font-size:14px">278 345</span></div>
+      <div class="be-row"><span class="be-label">Потрібно додати виручки</span><span class="be-val neg">+174 960 (+169%)</span></div>
+      <div class="be-bar">
+        <div style="font-size:9px;color:var(--m);margin-bottom:3px">Поточна виручка відносно BE (38%)</div>
+        <div class="be-track"><div class="be-fill" style="width:37%;background:var(--r)"></div></div>
+        <div class="be-ticks"><span>0</span><span style="color:var(--r)">103K</span><span style="color:var(--o)">278K (BE)</span></div>
+      </div>
+      <div class="be-note"><strong style="color:var(--r)">Потрібне потроєння виручки (+169%)</strong> — нереалістично. <strong style="color:var(--y)">Змінні витрати 45 666 = 74% від ВП</strong> — аномально висока операційна вартість. Потрібне закриття або кардинальна реструктуризація.</div>
+    </div>
+
+  </div>
+
+  <!-- SUMMARY TABLE -->
+  <table class="t" style="margin-top:20px">
+    <thead>
+      <tr>
+        <th>ТТ</th><th>Статус</th>
+        <th>Факт виручка</th>
+        <th>BE при 38%</th>
+        <th>Δ до BE</th>
+        <th>Δ% (ріст)</th>
+        <th>ВП%</th>
+        <th>Пост./ВП%</th>
+        <th>Висновок</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="background:#2a0a0a"><td>ПЕР КОМ</td><td class="neg">5/5 збиток</td><td>152 981</td><td class="ora">214 682</td><td class="neg">+61 701</td><td class="neg">+40%</td><td class="warn">36.6%</td><td class="neg">107%</td><td><span class="b br">Ріст або закриття</span></td></tr>
+      <tr style="background:#2a0a0a"><td>СУМ СОБ</td><td class="neg">4/5 збиток</td><td>186 358</td><td class="ora">259 768</td><td class="neg">+73 410</td><td class="neg">+39%</td><td class="warn">48.7%</td><td class="neg">93%</td><td><span class="b br">Скоротити Пост.</span></td></tr>
+      <tr style="background:#2a0a0a"><td>ШОС СВО</td><td class="neg">3/5 збиток</td><td>125 905</td><td class="ora">208 403</td><td class="neg">+82 498</td><td class="neg">+65%</td><td class="pos">56.9%</td><td class="neg">93%</td><td><span class="b br">Скоротити Пост.</span></td></tr>
+      <tr><td>ХАР РЫН</td><td class="neg">3/5 збиток</td><td class="pos">256 360</td><td class="ora">200 718</td><td class="pos">−55 642</td><td class="pos">Вже вище BE!</td><td class="neg">35.1%</td><td class="warn">59%</td><td><span class="b by">Підвищити маржу +3%</span></td></tr>
+      <tr><td>КРЕ ГЕР</td><td class="warn">2/5 збиток</td><td>216 149</td><td class="ora">413 924</td><td class="neg">+197 775</td><td class="neg">+92%</td><td class="pos">59.3%</td><td class="neg">80%</td><td><span class="b br">Аудит Пост.витрат</span></td></tr>
+      <tr><td>КРЕ СВО</td><td class="warn">2/5 збиток</td><td>103 385</td><td class="ora">278 345</td><td class="neg">+174 960</td><td class="neg">+169%</td><td class="pos">59.1%</td><td class="neg">98%</td><td><span class="b br">Розгляд закриття</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="dv"></div>
+
+<!-- MANAGEMENT CONCLUSIONS -->
+<div class="sec">
+  <div class="sec-hdr"><span class="sec-num">CEO</span><span class="sec-title">Управлінські висновки</span></div>
+  <div style="display:flex;flex-direction:column;gap:8px">
+
+    <div style="background:var(--rd);border:1px solid #f05a5a33;border-radius:5px;padding:12px 14px">
+      <div style="font-family:var(--mono);font-size:9px;color:var(--r);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px">🔴 Рішення 1 — Зона КРЕ (КРЕ ГЕР + КРЕ СВО)</div>
+      <div style="font-size:12px;line-height:1.75">КРЕ ГЕР потребує <strong>+92% виручки або скорочення постійних витрат на −50K грн</strong>. КРЕ СВО потребує <strong>+169% виручки</strong> — нереалістично. Обидві ТТ мають хорошу ВП-маржу (59%), але задушені постійними витратами. <strong style="color:var(--y)">Рішення: аудит Пост.витрат зони КРЕ. Якщо скорочення неможливе — рекомендація до закриття КРЕ СВО.</strong></div>
+    </div>
+
+    <div style="background:var(--rd);border:1px solid #f05a5a33;border-radius:5px;padding:12px 14px">
+      <div style="font-family:var(--mono);font-size:9px;color:var(--r);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px">🔴 Рішення 2 — ПЕР КОМ (5/5 місяців збитку, тренд вниз)</div>
+      <div style="font-size:12px;line-height:1.75">Єдина ТТ зі 100% збитковістю за рік. Постійні витрати <strong>перевищують ВП (107%)</strong>. Потрібен ріст виручки +40% до 215K, але тренд протилежний (збиток зростає). <strong style="color:var(--y)">Рішення: розгляд закриття у червні.</strong></div>
+    </div>
+
+    <div style="background:var(--yd);border:1px solid #f5c51833;border-radius:5px;padding:12px 14px">
+      <div style="font-family:var(--mono);font-size:9px;color:var(--y);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px">🟡 Рішення 3 — ХАР РЫН (виручка вже вище BE, але маржа низька)</div>
+      <div style="font-size:12px;line-height:1.75">Унікальний випадок: виручка 256K вже перевищує BE (201K). Але маржа 35.1% замість 38% дає збиток. <strong style="color:var(--y)">Рішення: не ріст виручки, а корекція ціноутворення/ассортименту на +3 п.п. маржі. Це може закрити збиток без жодного нового клієнта.</strong></div>
+    </div>
+
+    <div style="background:var(--yd);border:1px solid #f5c51833;border-radius:5px;padding:12px 14px">
+      <div style="font-family:var(--mono);font-size:9px;color:var(--y);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px">🟡 Рішення 4 — СУМ СОБ + ШОС СВО (проблема не виручка, а Пост.витрати)</div>
+      <div style="font-size:12px;line-height:1.75">СУМ СОБ: Пост.витрати 84 729 при ВП 90 815 (93%). ШОС СВО: 66 703 при ВП 71 656 (93%). Обидві мають хорошу ВП-маржу. <strong style="color:var(--y)">Рішення: скорочення Пост.витрат на 20–30K кожна переведе ТТ у прибутковість без росту виручки.</strong></div>
+    </div>
+
+    <div style="background:var(--gd);border:1px solid #22c55e33;border-radius:5px;padding:12px 14px">
+      <div style="font-family:var(--mono);font-size:9px;color:var(--g);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px">🟢 Позитив — БОГ РЫН та ЗОЛ ДОМ: сигнал тривоги, але ще не критично</div>
+      <div style="font-size:12px;line-height:1.75">Обидві стабільно прибуткові за 5 міс. (370K і 325K), але травень різко впав (15K і 11K відповідно). Тренд ↓↓. Якщо червень повторить — перейдуть у зону ризику. <strong style="color:var(--g)">Моніторинг у пріоритеті.</strong></div>
+    </div>
+
+  </div>
+</div>
+
+<div class="foot">
+  <span>Джерела: ЧП_статистика.csv · Аналіз_регіонів_05_2026.csv // BE = (Пост.+Перем.витрати) ÷ 0.38</span>
+  <span>CEO–CFO Review // Сегментація ТТ // Янв–Трав 2026</span>
+</div>
+
+</div>
+</body>
+</html>
